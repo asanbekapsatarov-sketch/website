@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bestway — каталог бассейнов и товаров для отдыха 2026. Быстрая доставка по Кыргызстану.">
+  <title>Bestway — Каталог 2026</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-pill">☀️ &nbsp;Сезон 2026 · Bestway</div>
+
+    <h1 class="hero-title">
+      Лучшее лето<br>
+      <span class="accent">начинается здесь</span>
+    </h1>
+
+    <p class="hero-sub">
+      Каркасные бассейны, надувные игрушки, аксессуары — всё для яркого отдыха. Доставка по Кыргызстану.
+    </p>
+
+    <!-- Quick stats -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div id="stat-total" class="hero-stat-num">—</div>
+        <div class="hero-stat-label">Товаров</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Категорий</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">🚀</div>
+        <div class="hero-stat-label">Май 2026</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="https://wa.me/996509769999?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21+%D0%9C%D0%B5%D0%BD%D1%8F+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82+%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+Bestway+2026."
+       target="_blank"
+       style="display:inline-flex;align-items:center;gap:10px;margin-top:32px;background:#25D366;color:white;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;padding:14px 30px;border-radius:14px;text-decoration:none;box-shadow:0 8px 32px rgba(37,211,102,0.4);transition:transform .2s"
+       onmouseenter="this.style.transform='translateY(-3px)'"
+       onmouseleave="this.style.transform='translateY(0)'">
+      <span style="font-size:20px">💬</span> Написать в WhatsApp
+    </a>
+  </div>
+
+  <!-- Wave -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,36 C240,72 480,0 720,36 C960,72 1200,18 1440,36 L1440,72 L0,72Z" fill="#F4F7FA"/>
+    </svg>
+  </div>
+</header>
+
+
+<!-- ════════════════════════════════════════════
+     STICKY NAV — SEARCH + TABS
+════════════════════════════════════════════ -->
+<nav class="sticky-nav" id="catalog-anchor">
+  <div class="nav-top">
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="icon">🔍</span>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Поиск по названию или артикулу…"
+        autocomplete="off">
+    </div>
+
+    <!-- Sort -->
+    <select id="sort-select">
+      <option value="default">По умолчанию</option>
+      <option value="price-asc">Цена ↑</option>
+      <option value="price-desc">Цена ↓</option>
+      <option value="stock-desc">Наличие ↓</option>
+      <option value="name-asc">А–Я</option>
+    </select>
+
+    <!-- Count -->
+    <span id="results-label">Загрузка…</span>
+  </div>
+
+  <!-- Category tabs -->
+  <div class="tabs-wrap">
+    <button class="tab-btn active" data-cat="all">🛒 Все товары</button>
+    <button class="tab-btn" data-cat="pools">🏊 Бассейны</button>
+    <button class="tab-btn" data-cat="accessories">🔧 Аксессуары</button>
+    <button class="tab-btn" data-cat="tents">⛺ Тенты</button>
+    <button class="tab-btn" data-cat="toys">🎈 Игрушки</button>
+    <button class="tab-btn" data-cat="play_centers">🎡 Игровые центры</button>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════
+     CATALOG
+════════════════════════════════════════════ -->
+<main class="catalog-main">
+
+  <!-- Section header -->
+  <div style="margin-bottom:28px" class="reveal">
+    <p class="section-eyebrow">Bestway · Лето 2026</p>
+    <h2 id="section-heading" class="section-heading">Весь каталог</h2>
+    <p id="section-sub" class="section-sub">Загружаем товары…</p>
+  </div>
+
+  <!-- Skeletons -->
+  <div id="skeleton-grid" class="product-grid">
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+    <div class="skeleton" style="height:340px"></div>
+  </div>
+
+  <!-- Real grid (JS renders here) -->
+  <div id="product-grid" class="product-grid" style="display:none"></div>
+
+  <!-- Empty state -->
+  <div id="empty-state" class="empty-state" style="display:none">
+    <div class="empty-icon">🔍</div>
+    <h3 class="empty-title">Ничего не найдено</h3>
+    <p class="empty-sub">Попробуйте другой запрос или сбросьте фильтры</p>
+    <button class="reset-btn" onclick="resetFilters()">Сбросить фильтры</button>
+  </div>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════
+     PROMO BANNER
+════════════════════════════════════════════ -->
+<section class="promo-section reveal">
+  <div class="promo-banner">
+    <div class="promo-decoration">
+      <div class="promo-deco-circle-1"></div>
+      <div class="promo-deco-circle-2"></div>
+      <div class="promo-deco-sun">☀️</div>
+    </div>
+
+    <div class="promo-content">
+      <p class="promo-eyebrow">Ограниченное предложение</p>
+      <h3 class="promo-title">Закажи партию<br>до 30 апреля!</h3>
+      <p class="promo-sub">Отгрузка 15 мая 2026 · Доставка из Нантуна · Бренд Bestway</p>
+    </div>
+
+    <a class="promo-cta"
+       href="https://wa.me/996509769999?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21+%D0%9C%D0%B5%D0%BD%D1%8F+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82+%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3+Bestway+2026."
+       target="_blank">
+      <span class="wa-logo">💬</span>
+      Написать в WhatsApp
+    </a>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-emoji">🏊‍♂️ ☀️ 🌊</div>
+  <strong>Bestway — Лето 2026</strong><br>
+  Каталог на основе Proforma Invoice №NST2026030417 · XIAMEN NEW STARS IMPORT &amp; EXPORT CO., LTD.<br>
+  <span style="font-size:11px;opacity:.5;margin-top:6px;display:block">Цены уточняйте у менеджера · Наличие и сроки поставки могут меняться</span>
+</footer>
+
+
+<!-- JS -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
